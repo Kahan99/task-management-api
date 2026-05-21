@@ -1,0 +1,13 @@
+from sqlalchemy import Column, DateTime, Integer, String, Text, func
+
+from app.database.database import Base
+
+
+class Task(Base):
+    __tablename__ = "tasks"
+
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(255), nullable=False, index=True)
+    description = Column(Text, nullable=True)
+    status = Column(String(50), nullable=False, default="pending")
+    created_at = Column(DateTime, nullable=False, server_default=func.now())
